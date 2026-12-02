@@ -28,6 +28,15 @@ TEXTOS DE CADA MARCA (no conteudo.js)
   temas      etiquetas com os assuntos: ["Saúde", "Vacinas"]
   Todos são opcionais: apague a linha e o bloco some da tela.
 
+PÁGINAS DE CADA REDE (só os posts e o QR code, passam sozinhos)
+  Um endereço para cada marca em cada rede:
+    .../totem/sindusfarma/instagram/     .../totem/sindusfarma/linkedin/
+    .../totem/videbula/instagram/        .../totem/videbula/linkedin/
+    .../totem/logmed/instagram/          .../totem/logmed/linkedin/
+  Usam os mesmos posts do conteudo.js. O tempo de cada post é o "painelPassarEm"
+  no começo do conteudo.js (hoje 4 segundos). Toque no post também passa.
+  Arquivos: painel.css, painel.js e as pastas sindusfarma/, videbula/, logmed/.
+
 COMO FUNCIONA NO TOTEM
   - Toque no post: passa para o próximo. Arrastar para a direita: volta.
   - Sem ninguém tocando por 8 s, a pilha passa sozinha.

@@ -19,6 +19,7 @@ window.TOTEM = {
   subtitulo: "Toque em uma marca para ver as novidades",
   voltarAoInicioEm: 90,   // segundos sem toque até voltar à tela inicial
   passarSozinhoEm: 8,     // segundos sem toque até a pilha passar sozinha
+  painelPassarEm: 4,      // nas páginas de cada rede (ex.: /sindusfarma/instagram/): segundos de cada post
 
   marcas: [
     {
@@ -123,8 +124,9 @@ window.TOTEM = {
         { numero: "+8 mil", texto: "pontos de coleta" },
         { numero: "4 mil t", texto: "recolhidas em 6 anos" },
       ],
-      // identidade: fonte Montserrat (zip do LogMed) + logo branco do site logmed.org.br
-      logo: "https://logmed.org.br/cdn/uploads/estruturacao/logo_white.svg",
+      // identidade: fonte Montserrat (zip do LogMed) + símbolo novo (recortado do ícone enviado em 02/12/2026)
+      logo: "logos/logmed-simbolo-branco.png",
+      simbolo: "logos/logmed-simbolo-branco.png",
       fonte: "Montserrat",
       fundo: "linear-gradient(160deg, #013A25 0%, #024E32 50%, #036542 100%)",
       cor: "#024E32",
