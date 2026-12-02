@@ -21,6 +21,14 @@ LINKEDIN
   como "urn:li:activity:NUMERO", (veja o exemplo no topo do conteudo.js).
   Se a lista estiver vazia, o totem mostra um cartão "Siga no LinkedIn" com o QR code.
 
+FOTOS LEVES (deixa o totem rápido)
+  O totem não abre mais o Instagram/LinkedIn dentro da tela: mostra uma foto de cada post
+  guardada na pasta "fotos" (lista no arquivo fotos.js). Sempre que trocar os links no conteudo.js:
+  1. Clique com o botão direito em atualizar-fotos.ps1 > "Executar com o PowerShell".
+     (baixa a foto de cada post e, no LinkedIn, também o texto; leva uns 2 minutos)
+  2. Suba no GitHub a pasta "fotos" e o arquivo "fotos.js" junto com o conteudo.js.
+  Post sem foto continua funcionando, só que do jeito antigo (mais lento).
+
 TEXTOS DE CADA MARCA (no conteudo.js)
   descricao  frase principal, embaixo do logo
   sobre      parágrafo extra (aparece só no totem na horizontal)

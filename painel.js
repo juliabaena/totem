@@ -1,8 +1,19 @@
 /* Painel de uma marca em uma rede: só a pilha de posts (passa sozinha) e o QR code.
    Cada pasta (ex.: sindusfarma/instagram/) define window.MARCA e window.REDE e usa este arquivo.
    Os posts e as cores vêm do conteudo.js. */
+// carrega primeiro o fotos.js (fotos leves geradas pelo atualizar-fotos.ps1) e depois monta a página
 (function(){
-  var T = window.TOTEM, $ = function(id){ return document.getElementById(id); };
+  var arquivos = ['fotos.js', 'cartao-linkedin.js'], faltam = arquivos.length;
+  arquivos.forEach(function(a){
+    var s = document.createElement('script');
+    s.src = (window.BASE || '../../') + a + '?v=' + Date.now();
+    s.onload = s.onerror = function(){ if (--faltam === 0) iniciar(); };
+    document.head.appendChild(s);
+  });
+})();
+
+function iniciar(){
+  var T = window.TOTEM, FOTOS = window.FOTOS || {}, $ = function(id){ return document.getElementById(id); };
   var BASE = window.BASE || '../../';
   var PASSAR = (T.painelPassarEm || 4) * 1000;   // tempo de cada post na tela
   var REDE = window.REDE;
@@ -48,6 +59,28 @@
     return m ? m[1] : null;
   }
 
+  // monta o post com a foto do fotos.js; devolve false se o post ainda não tem foto (aí abre o Instagram/LinkedIn)
+  function cartaoFoto(media, p){
+    var s = String(p), chave = REDE === 'instagram' ? codigoInstagram(s) : (s.match(/(?:activity|share|ugcPost)[:\-](\d{15,22})/) || [])[1];
+    var foto = chave && FOTOS[chave];
+    if (!foto) return false;
+    function imagem(cls){ var i = document.createElement('img'); i.className = cls; i.src = caminho(foto.img); i.alt = ''; i.draggable = false; i.decoding = 'async'; return i; }
+    var area = media;
+    if (REDE === 'instagram'){
+      media.classList.add('ig', 'foto');
+    } else if (window.cartaoLinkedIn){
+      window.cartaoLinkedIn(media, foto, conta, caminho); return true;
+    } else {
+      media.classList.add('lip');
+      var cab = document.createElement('div'); cab.className = 'lih'; cab.textContent = conta.arroba;
+      media.appendChild(cab);
+      if (foto.texto){ var t = document.createElement('div'); t.className = 'lit' + (foto.img ? '' : ' so'); t.textContent = foto.texto; media.appendChild(t); }
+      if (foto.img){ area = document.createElement('div'); area.className = 'lim foto'; media.appendChild(area); }
+    }
+    if (foto.img){ area.appendChild(imagem('fbg')); area.appendChild(imagem('ffg')); }
+    return true;
+  }
+
   var pile = $('pile');
   (conta.posts || []).filter(Boolean).forEach(function(p){
     var c = document.createElement('div'); c.className = 'card instant';
@@ -56,6 +89,8 @@
       var img = document.createElement('img'); img.src = caminho(p.img); img.alt = p.legenda || ''; img.draggable = false;
       media.appendChild(img);
       if (p.legenda){ var l = document.createElement('div'); l.className = 'leg'; l.textContent = p.legenda; media.appendChild(l); }
+    } else if (cartaoFoto(media, p)){
+      // foto leve guardada no site (fotos.js)
     } else {
       var wait = document.createElement('div'); wait.className = 'wait'; wait.textContent = 'Carregando post de ' + conta.arroba + '…';
       media.appendChild(wait);
@@ -170,4 +205,4 @@
 
   // recarrega uma vez por dia (4h da manhã) para pegar posts novos do conteudo.js
   setInterval(function(){ var h = new Date(); if (h.getHours() === 4 && h.getMinutes() === 0) location.reload(); }, 60000);
-})();
+}
