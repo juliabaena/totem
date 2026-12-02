@@ -177,7 +177,9 @@ img{display:block}
   </div>
 </section>
 
-<script src="conteudo.js"></script>
+<!-- sempre busca a versão mais nova do conteudo.js (sem usar cópia guardada pelo navegador) -->
+<script>document.write('<script src="conteudo.js?v=' + Date.now() + '"><\/script>');</script>
+<noscript><script src="conteudo.js"></script></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 (function(){
