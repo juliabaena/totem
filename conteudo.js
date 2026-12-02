@@ -5,9 +5,10 @@
      ex.: "https://www.instagram.com/p/DgcgThUmSyt/",
    O primeiro da lista é o primeiro que aparece no topo da pilha.
 
-   LINKEDIN: no post, clique em "…" > "Incorporar este post" e copie
-   o endereço que está dentro de src="..." (começa com
-   https://www.linkedin.com/embed/feed/update/urn:li:...). Cole na lista.
+   LINKEDIN: no post, clique em "…" > "Copiar link da publicação". O link tem
+   um número longo (ex.: ...activity-7533863980243501056...). Cole na lista
+   assim:  "urn:li:activity:7533863980243501056",
+   (também aceita o endereço do "Incorporar este post", o que vem em src="...")
 
    IMAGEM PRÓPRIA (opcional): coloque o arquivo na pasta "fotos" e use
      { img: "fotos/nome-do-arquivo.jpg", legenda: "Texto curto" },
@@ -24,6 +25,13 @@ window.TOTEM = {
       id: "sindusfarma",
       nome: "Sindusfarma",
       descricao: "Liderança na indústria farmacêutica, fazendo saúde no Brasil desde 1933",
+      // fonte: sindusfarma.org.br/sindusfarma/quem-somos
+      sobre: "Maior entidade representativa da indústria farmacêutica instalada no Brasil, reúne empresas nacionais e internacionais de todos os portes, além de fornecedores e prestadores de serviço da cadeia produtiva.",
+      numeros: [
+        { numero: "1933", texto: "ano de fundação" },
+        { numero: "+95%", texto: "do mercado de medicamentos no Brasil" },
+        { numero: "100 mil", texto: "empregos diretos gerados" },
+      ],
       // identidade: arquivos oficiais em I:\Mídias\Logos\Logos sindus
       logo: "logos/sindusfarma-branco.svg",
       simbolo: "logos/sindusfarma-simbolo-branco.svg",
@@ -47,10 +55,17 @@ window.TOTEM = {
         ],
       },
       linkedin: {
-        perfil: "https://www.linkedin.com/company/1318565/",
+        perfil: "https://www.linkedin.com/company/sindusfarma/",
         arroba: "Sindusfarma",
         posts: [
-          // cole aqui os links de incorporação dos posts do LinkedIn
+          "urn:li:activity:7533863980243501056", // Cúpula 2027 tem endereço
+          "urn:li:activity:7533305320568393729", // agenda da semana em Brasília
+          "urn:li:activity:7533186068674940928", // IA e comportamento dos pacientes
+          "urn:li:activity:7533137673729753088", // inteligência de mercado e inovação
+          "urn:li:activity:7532594198923980800", // Jogos Sindusfarma 2026
+          "urn:li:activity:7532092315784404992", // conquista de Renato Benine
+          "urn:li:activity:7532055782306267136", // tecnologia e modelos de negócio
+          "urn:li:activity:7531827537799376896", // qualidade dos medicamentos
         ],
       },
     },
@@ -58,6 +73,9 @@ window.TOTEM = {
       id: "videbula",
       nome: "Vide Bula",
       descricao: "Seu guia inteligente no combate à desinformação sobre saúde e a indústria farmacêutica",
+      // fonte: videbula.org.br e destaques do Instagram
+      sobre: "Uma iniciativa do Sindusfarma. Com base na ciência e na palavra de especialistas, tira dúvidas sobre saúde e medicamentos e separa o que é mito do que é verdade.",
+      temas: ["Mitos e verdades", "Saúde", "Medicamentos", "Vacinas", "Antifumo", "Bula digital"],
       // identidade: logo em I:\Mídias\Logos\Logos Vide Bula + site videbula.org.br
       logo: "logos/videbula-fundo-escuro.png",
       fonte: "Lexend",
@@ -79,11 +97,32 @@ window.TOTEM = {
           "https://www.instagram.com/reel/Dfk0sFOyY2T/",
         ],
       },
+      linkedin: {
+        perfil: "https://www.linkedin.com/showcase/videbula/",
+        arroba: "Vide Bula",
+        posts: [
+          "urn:li:activity:7532162458271256576", // games e informação
+          "urn:li:activity:7531087129775435776", // hábitos do dia a dia
+          "urn:li:activity:7529272388098891776", // Covid-19 ainda circula
+          "urn:li:activity:7528547600111939584", // beber água
+          "urn:li:activity:7527128237294903296", // obesidade infantil
+          "urn:li:activity:7526373228668284928", // cansaço, cabelo e unhas
+          "urn:li:activity:7526025911360495617", // escova de dentes no rosto
+          "urn:li:activity:7524564238774726656", // câncer de próstata
+        ],
+      },
     },
     {
       id: "logmed",
       nome: "LogMed",
       descricao: "Logística Reversa de Medicamentos: 17 entidades pelo descarte seguro de medicamentos",
+      // fonte: logmed.org.br
+      sobre: "Recolhe medicamentos vencidos ou sem uso e suas embalagens em farmácias de mais de 800 cidades. Leve os seus ao ponto de coleta mais próximo.",
+      numeros: [
+        { numero: "135 mi", texto: "pessoas alcançadas" },
+        { numero: "+8 mil", texto: "pontos de coleta" },
+        { numero: "4 mil t", texto: "recolhidas em 6 anos" },
+      ],
       // identidade: fonte Montserrat (zip do LogMed) + logo branco do site logmed.org.br
       logo: "https://logmed.org.br/cdn/uploads/estruturacao/logo_white.svg",
       fonte: "Montserrat",
@@ -103,6 +142,20 @@ window.TOTEM = {
           "https://www.instagram.com/reel/DfSsOi6BAGi/",
           "https://www.instagram.com/reel/DfDNnZZgtxX/",
           "https://www.instagram.com/p/Dd4lLB0FNv2/",
+        ],
+      },
+      linkedin: {
+        perfil: "https://www.linkedin.com/company/programalogmed/",
+        arroba: "Programa LogMed",
+        posts: [
+          "urn:li:activity:7533591524845019137", // 4 mil toneladas recolhidas
+          "urn:li:activity:7531072467428265984", // mito ou verdade: descarte
+          "urn:li:activity:7528517330662944768", // destino dos medicamentos vencidos
+          "urn:li:activity:7526706533724950528", // onde descartar
+          "urn:li:activity:7525993739765510144", // 3 mil toneladas recolhidas
+          "urn:li:activity:7523474248494096384", // como descartar
+          "urn:li:activity:7521300623540219905", // 135 milhões de pessoas
+          "urn:li:activity:7518377534942650369", // descarte e meio ambiente
         ],
       },
     },

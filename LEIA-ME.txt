@@ -17,9 +17,16 @@ COMO TROCAR OS POSTS
   4. Salve e atualize a página (F5).
 
 LINKEDIN
-  No post: "..." > "Incorporar este post" > copie só o endereço dentro de src="...".
-  Cole na lista posts de linkedin do Sindusfarma. Enquanto a lista estiver vazia,
-  o totem mostra um cartão "Siga o Sindusfarma no LinkedIn" com o QR code.
+  No post: "..." > "Copiar link da publicação". Cole na lista posts de linkedin da marca
+  como "urn:li:activity:NUMERO", (veja o exemplo no topo do conteudo.js).
+  Se a lista estiver vazia, o totem mostra um cartão "Siga no LinkedIn" com o QR code.
+
+TEXTOS DE CADA MARCA (no conteudo.js)
+  descricao  frase principal, embaixo do logo
+  sobre      parágrafo extra (aparece só no totem na horizontal)
+  numeros    até 3 números em destaque: { numero: "1933", texto: "ano de fundação" },
+  temas      etiquetas com os assuntos: ["Saúde", "Vacinas"]
+  Todos são opcionais: apague a linha e o bloco some da tela.
 
 COMO FUNCIONA NO TOTEM
   - Toque no post: passa para o próximo. Arrastar para a direita: volta.
