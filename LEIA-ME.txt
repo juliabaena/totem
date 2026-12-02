@@ -1,0 +1,35 @@
+TOTEM SINDUSFARMA NAS REDES
+===========================
+
+ARQUIVOS
+  index.html   a página (não precisa mexer)
+  conteudo.js  os posts, textos e cores de cada marca (é aqui que você edita)
+  logos/       logos oficiais (Sindusfarma em SVG, Vide Bula em PNG). O logo do LogMed
+               vem do site logmed.org.br; para usar um arquivo próprio, exporte o
+               "Novo logo Logmed.ai" em SVG ou PNG branco, coloque nesta pasta e troque
+               o campo logo no conteudo.js.
+  fotos/       (opcional) imagens próprias, se quiser usar alguma fora do Instagram
+
+COMO TROCAR OS POSTS
+  1. Abra conteudo.js no Bloco de Notas ou no VS Code.
+  2. No Instagram, abra o post > "..." > Copiar link. Cole na lista "posts" da marca, entre aspas e com vírgula no fim.
+  3. O primeiro link da lista é o primeiro post da pilha.
+  4. Salve e atualize a página (F5).
+
+LINKEDIN
+  No post: "..." > "Incorporar este post" > copie só o endereço dentro de src="...".
+  Cole na lista posts de linkedin do Sindusfarma. Enquanto a lista estiver vazia,
+  o totem mostra um cartão "Siga o Sindusfarma no LinkedIn" com o QR code.
+
+COMO FUNCIONA NO TOTEM
+  - Toque no post: passa para o próximo. Arrastar para a direita: volta.
+  - Sem ninguém tocando por 8 s, a pilha passa sozinha.
+  - Sem ninguém tocando por 90 s, volta para a tela inicial.
+  - Os dois tempos podem ser trocados no começo do conteudo.js.
+  - O totem precisa de internet (os posts vêm direto do Instagram).
+
+COLOCAR NO AR
+  Igual ao seu portfólio: suba a pasta num repositório do GitHub e ative o GitHub Pages.
+  No totem, abra o Chrome em tela cheia, sem barra de endereço:
+    chrome.exe --kiosk --incognito https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+  (Para sair do modo kiosk: Alt+F4.)
