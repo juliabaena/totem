@@ -206,5 +206,31 @@ window.TOTEM = {
         ],
       },
     },
+    {
+      id: "pes",
+      soLinks: true,   // só no link separado /pes/
+      nome: "PES · Programa Educacional Sindusfarma",
+      descricao: "Programa Educacional Sindusfarma",
+      // identidade: logo e materiais enviados em 03/12/2026 (e-mails dos cursos)
+      logo: "logos/pes-branco.png",
+      simbolo: "logos/pes-simbolo-branco.png",
+      fonte: "Lexend",
+      fundo: "linear-gradient(160deg, #0A2A3D 0%, #0D4A5A 50%, #118474 100%)",   // azul-petróleo puxando para o verde
+      cor: "#0D4A5A",
+      destaque: "#F26A2E",   // laranja dos botões
+      destaque2: "#C8326B",  // rosa dos botões
+      materiais: {
+        perfil: "https://sindusfarma.org.br/programa-educacional",   // para onde o QR code leva
+        titulo: "Garanta sua vaga",
+        textoQR: "Aponte a câmera do celular para ver os cursos e se inscrever",
+        posts: [
+          // posts 1080x1350 montados a partir dos e-mails dos cursos; coloque novos na pasta fotos/pes
+          { img: "fotos/pes/post-1.jpg" },  // Dossiês na ATS (palestrante + datas)
+          { img: "fotos/pes/post-2.jpg" },  // Jornada dos Medicamentos (datas)
+          { img: "fotos/pes/post-3.jpg" },  // Dossiês na ATS (oficina prática + datas)
+          { img: "fotos/pes/post-4.jpg" },  // Jornada dos Medicamentos (desafios do mercado)
+        ],
+      },
+    },
   ],
 };

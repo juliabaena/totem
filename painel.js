@@ -15,12 +15,12 @@
 function iniciar(){
   var T = window.TOTEM, FOTOS = window.FOTOS || {}, $ = function(id){ return document.getElementById(id); };
   var BASE = window.BASE || '../../';
-  var PASSAR = (T.painelPassarEm || 4) * 1000;   // tempo de cada post na tela
   var REDE = window.REDE;
-  var NOME = { instagram:'Instagram', linkedin:'LinkedIn' };
+  var NOME = { instagram:'Instagram', linkedin:'LinkedIn', materiais:'' };
   var marca = T.marcas.filter(function(m){ return m.id === window.MARCA; })[0];
   var conta = marca && marca[REDE];
   if (!conta){ document.body.textContent = 'Não encontrei ' + window.MARCA + ' / ' + REDE + ' no conteudo.js'; return; }
+  var PASSAR = (conta.passarEm || T.painelPassarEm || 4) * 1000;   // tempo de cada post na tela
   function caminho(u){ return /^(https?:)?\/\//.test(u) ? u : BASE + u; }
 
   // identidade da marca
@@ -28,7 +28,7 @@ function iniciar(){
   st.setProperty('--fundo', marca.fundo); st.setProperty('--cor', marca.cor);
   st.setProperty('--destaque', marca.destaque); st.setProperty('--destaque2', marca.destaque2);
   st.setProperty('--font', '"' + marca.fonte + '", "Segoe UI", system-ui, sans-serif');
-  document.title = marca.nome + ' no ' + NOME[REDE];
+  document.title = NOME[REDE] ? marca.nome + ' no ' + NOME[REDE] : marca.nome;
   if (marca.logoEscala) st.setProperty('--logoesc', marca.logoEscala);   // logo mais alto (ex.: Nexus, que tem o sindusfarma embaixo)
   if (marca.simbolo){ $('agua').src = caminho(marca.simbolo); } else { $('agua').style.display = 'none'; }
 
@@ -40,8 +40,8 @@ function iniciar(){
   document.querySelector('.painel').insertBefore(brand, document.querySelector('.stage'));
 
   // QR code
-  $('f-arroba').textContent = (REDE === 'instagram' ? '' : 'LinkedIn · ') + conta.arroba;
-  $('f-txt').textContent = 'Aponte a câmera do celular para seguir no ' + NOME[REDE];
+  $('f-arroba').textContent = conta.titulo || ((REDE === 'linkedin' ? 'LinkedIn · ' : '') + conta.arroba);
+  $('f-txt').textContent = conta.textoQR || ('Aponte a câmera do celular para seguir no ' + NOME[REDE]);
   if (window.QRCode) new QRCode($('qr'), { text: conta.perfil, width: 512, height: 512, colorDark: '#0B1B3A', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
 
   var POS = [
@@ -89,6 +89,8 @@ function iniciar(){
     if (typeof p === 'object' && p.img){
       var img = document.createElement('img'); img.src = caminho(p.img); img.alt = p.legenda || ''; img.draggable = false;
       media.appendChild(img);
+      // imagem comprida (ex.: e-mail marketing): mostra o topo e desce devagar enquanto está na frente
+      img.addEventListener('load', function(){ if (img.naturalHeight / img.naturalWidth > 1.35) media.classList.add('rolar'); });
       if (p.legenda){ var l = document.createElement('div'); l.className = 'leg'; l.textContent = p.legenda; media.appendChild(l); }
     } else if (cartaoFoto(media, p)){
       // foto leve guardada no site (fotos.js)
@@ -158,7 +160,24 @@ function iniciar(){
       c.style.opacity = pos < POS.length ? 1 : 0;
     });
     [].forEach.call(dots.children, function(d, i){ d.classList.toggle('on', i === order[0]); });
+    rolarTopo();
   }
+
+  // faz a imagem comprida do card da frente descer até o fim durante o tempo dela
+  function rolarTopo(){
+    cards.forEach(function(c, ci){
+      var m = c.querySelector('.media.rolar'), img = m && m.querySelector('img');
+      if (!img) return;
+      if (img._anim){ img._anim.cancel(); img._anim = null; }
+      if (ci !== order[0] || !img.animate) return;
+      var desce = img.offsetHeight - m.clientHeight;
+      if (desce <= 0) return;
+      img._anim = img.animate([{ transform:'translateY(0)' }, { transform:'translateY(' + (-desce) + 'px)' }],
+        { duration: Math.max(1000, PASSAR - 2800), delay: 1400, easing: 'ease-in-out', fill: 'forwards' });
+    });
+  }
+  // quando uma imagem comprida termina de carregar depois de já estar na frente
+  pile.addEventListener('load', function(){ setTimeout(rolarTopo, 0); }, true);
 
   function proximo(){
     if (busy || order.length < 2) return; busy = true;

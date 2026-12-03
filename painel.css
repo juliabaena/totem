@@ -35,6 +35,9 @@ img{display:block}
 /* Instagram: esconde o cabeçalho do post (nome + botão "Ver perfil"); aparece só a imagem */
 .media.ig{height:calc((var(--cw) - 20px) * 1.25)}
 .media.ig iframe{top:calc(-1 * var(--igtopo, 54px))}
+/* imagem comprida (e-mail marketing): largura toda, desce devagar (painel.js) */
+.media.rolar{background:#fff}
+.media.rolar img{position:absolute;left:0;top:0;width:100%;height:auto;object-fit:initial;will-change:transform}
 /* fotos leves (fotos.js): a imagem inteira na frente e uma cópia desfocada no fundo */
 .media.foto,.lim.foto{background:#0B1B3A}
 .media .fbg{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(20px) brightness(.75)}
