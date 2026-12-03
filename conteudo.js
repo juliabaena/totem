@@ -169,9 +169,10 @@ window.TOTEM = {
       // fonte: posts da Nexus no Instagram e no LinkedIn
       sobre: "Chega para conectar todo o ecossistema da indústria farmacêutica, reunindo inovação, conhecimento, networking e novas oportunidades de negócios.",
       temas: ["Feira de negócios", "Inovação", "Networking", "Conhecimento"],
-      // identidade: azul-marinho e azul elétrico dos posts; logo redesenhado em SVG (troque pelo oficial se tiver)
-      logo: "logos/nexus-branco.svg",
-      simbolo: "logos/nexus-simbolo-branco.svg",
+      // identidade: azul-marinho e azul elétrico dos posts; logo oficial enviado em 03/12/2026
+      logo: "logos/nexus-branco.png",
+      logoEscala: 1.8,   // o logo tem o sindusfarma embaixo, então fica mais alto que os outros
+      simbolo: "logos/nexus-simbolo-branco.png",
       fonte: "Montserrat",
       fundo: "linear-gradient(160deg, #020A2B 0%, #061E5C 50%, #0B3FA8 100%)",
       cor: "#0A2A78",

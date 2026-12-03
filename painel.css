@@ -14,7 +14,7 @@ img{display:block}
 
 .painel{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto auto;gap:2.2vh;justify-items:center;padding:4vh 5vw 4vh;overflow:hidden}
 .brand{position:relative;grid-row:1;display:grid;gap:1.4vh;justify-items:center}
-.brand img{height:clamp(48px,7vh,140px);width:auto;max-width:80vw;object-fit:contain}
+.brand img{height:calc(clamp(48px,7vh,140px) * var(--logoesc, 1));width:auto;max-width:80vw;object-fit:contain}
 .brand .traco{width:72px;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--destaque),var(--destaque2))}
 .marca-agua{position:absolute;width:90vmax;height:90vmax;left:-40vmax;bottom:-35vmax;opacity:.07;pointer-events:none}
 .bolha{position:absolute;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.35}
@@ -64,7 +64,7 @@ img{display:block}
 @media (min-aspect-ratio:1/1){
   .painel{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:5vw;row-gap:3vh;padding:5vh 5vw}
   .brand{grid-column:1;grid-row:2;justify-items:start}
-  .brand img{height:clamp(56px,10vh,170px);max-width:100%}
+  .brand img{height:calc(clamp(56px,10vh,170px) * var(--logoesc, 1));max-width:100%}
   .stage{grid-column:2;grid-row:1/6;width:50vw}
   .follow{grid-column:1;grid-row:3;flex-direction:column;align-items:flex-start;gap:2vh;padding:3vh 3vw 3vh 3.4vw;max-width:520px}
   .qr{width:clamp(140px,26vh,320px);height:clamp(140px,26vh,320px);margin-left:0}

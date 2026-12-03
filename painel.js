@@ -29,6 +29,7 @@ function iniciar(){
   st.setProperty('--destaque', marca.destaque); st.setProperty('--destaque2', marca.destaque2);
   st.setProperty('--font', '"' + marca.fonte + '", "Segoe UI", system-ui, sans-serif');
   document.title = marca.nome + ' no ' + NOME[REDE];
+  if (marca.logoEscala) st.setProperty('--logoesc', marca.logoEscala);   // logo mais alto (ex.: Nexus, que tem o sindusfarma embaixo)
   if (marca.simbolo){ $('agua').src = caminho(marca.simbolo); } else { $('agua').style.display = 'none'; }
 
   // logo da marca no topo (criado aqui para não precisar mexer nas 6 páginas)
