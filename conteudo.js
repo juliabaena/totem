@@ -19,7 +19,7 @@ window.TOTEM = {
   subtitulo: "Toque em uma marca para ver as novidades",
   voltarAoInicioEm: 90,   // segundos sem toque até voltar à tela inicial
   passarSozinhoEm: 8,     // segundos sem toque até a pilha passar sozinha
-  painelPassarEm: 4,      // nas páginas de cada rede (ex.: /sindusfarma/instagram/): segundos de cada post
+  painelPassarEm: 6,      // nas páginas de cada rede (ex.: /sindusfarma/instagram/): segundos de cada post
 
   marcas: [
     {
@@ -158,6 +158,50 @@ window.TOTEM = {
           "urn:li:activity:7523474248494096384", // como descartar
           "urn:li:activity:7521300623540219905", // 135 milhões de pessoas
           "urn:li:activity:7518377534942650369", // descarte e meio ambiente
+        ],
+      },
+    },
+    {
+      id: "nexus",
+      soLinks: true,   // só nos links separados (/nexus/instagram/ e /nexus/linkedin/), não entra na versão completa
+      nome: "Nexus Sindusfarma",
+      descricao: "A primeira feira de negócios do Sindusfarma",
+      // fonte: posts da Nexus no Instagram e no LinkedIn
+      sobre: "Chega para conectar todo o ecossistema da indústria farmacêutica, reunindo inovação, conhecimento, networking e novas oportunidades de negócios.",
+      temas: ["Feira de negócios", "Inovação", "Networking", "Conhecimento"],
+      // identidade: azul-marinho e azul elétrico dos posts; logo redesenhado em SVG (troque pelo oficial se tiver)
+      logo: "logos/nexus-branco.svg",
+      simbolo: "logos/nexus-simbolo-branco.svg",
+      fonte: "Montserrat",
+      fundo: "linear-gradient(160deg, #020A2B 0%, #061E5C 50%, #0B3FA8 100%)",
+      cor: "#0A2A78",
+      destaque: "#3FA9FF",
+      destaque2: "#1D5BFF",
+      instagram: {
+        perfil: "https://www.instagram.com/nexussindusfarma/",
+        arroba: "@nexussindusfarma",
+        posts: [
+          "https://www.instagram.com/p/Df4VqJVlj2J/",
+          "https://www.instagram.com/reel/DfrsDP-pXt_/",
+          "https://www.instagram.com/reel/DfpsdR0AiRi/",
+          "https://www.instagram.com/p/DfmgCUBFg4k/",
+          "https://www.instagram.com/p/DfkYbqYCToq/",
+          "https://www.instagram.com/p/DfhSbdmERqn/",
+          "https://www.instagram.com/p/DfXSxmXxLu8/",
+          "https://www.instagram.com/p/DfUTBxolqHj/",
+        ],
+      },
+      linkedin: {
+        perfil: "https://www.linkedin.com/company/nexus-sindusfarma/",
+        arroba: "Nexus Sindusfarma",
+        posts: [
+          "urn:li:activity:7528774689956007937", // condição de lançamento prorrogada
+          "urn:li:activity:7526303116980350977", // vendas de ingressos começaram
+          "urn:li:activity:7525963959041073155", // conectar o ecossistema
+          "urn:li:activity:7525527206312173568", // Sindusfarma na fswk
+          "urn:li:activity:7523702191682142209", // integração entre áreas
+          "urn:li:activity:7521935316190916609", // grandes transformações
+          "urn:li:activity:7520456558695133184", // vem aí a Nexus
         ],
       },
     },

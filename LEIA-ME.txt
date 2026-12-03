@@ -41,8 +41,11 @@ PÁGINAS DE CADA REDE (só os posts e o QR code, passam sozinhos)
     .../totem/sindusfarma/instagram/     .../totem/sindusfarma/linkedin/
     .../totem/videbula/instagram/        .../totem/videbula/linkedin/
     .../totem/logmed/instagram/          .../totem/logmed/linkedin/
+    .../totem/nexus/instagram/           .../totem/nexus/linkedin/
+  Para criar outra marca: copie a pasta de uma marca (ex.: nexus), troque window.MARCA
+  no index.html de cada rede e acrescente a marca no conteudo.js com o mesmo id.
   Usam os mesmos posts do conteudo.js. O tempo de cada post é o "painelPassarEm"
-  no começo do conteudo.js (hoje 4 segundos). Toque no post também passa.
+  no começo do conteudo.js (hoje 6 segundos). Toque no post também passa.
   Arquivos: painel.css, painel.js e as pastas sindusfarma/, videbula/, logmed/.
 
 COMO FUNCIONA NO TOTEM

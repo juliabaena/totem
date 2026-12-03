@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 84" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="miter">
+  <!-- NE -->
+  <path d="M12 72V13l40 59V13" stroke-linecap="square"/>
+  <path d="M110 13H74v59h36M74 42h31" stroke-linecap="square"/>
+  <!-- X no hexágono -->
+  <path d="M160 6l32 18.5v37L160 80l-32-18.5v-37z" stroke-width="6"/>
+  <path d="M146 27l28 30M174 27l-28 30" stroke-width="11"/>
+  <!-- US -->
+  <path d="M216 13v36a20 20 0 0 0 40 0V13" stroke-linecap="square"/>
+  <path d="M302 21c-3-6-10-8.5-19-8.5-11 0-18 6-18 14.5 0 18 38 9 38 29.5 0 9-8 15-19.5 15-10 0-17-4-20-10.5" stroke-linecap="square"/>
+</svg>
